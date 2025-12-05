@@ -1,11 +1,13 @@
 import React from 'react';
 import Weapon from './../Weapon/Weapon';
 import flash_assist from './../../assets/flash_assist.png';
+
+
 import { C4, Defuse, FlashedKill, Headshot, NoScope, SmokeKill, Suicide, Wallbang } from "./../../assets/Icons"
 import { ExtendedKillEvent, BombEvent } from "./Killfeed"
-
-
- const Kill = ({event}: { event: ExtendedKillEvent | BombEvent }) => {
+export default class Kill extends React.Component<{ event: ExtendedKillEvent | BombEvent }> {
+	render() {
+		const { event } = this.props;
 		if (event.type !== "kill") {
 			return (
 				<div className={`single_kill`}>
@@ -48,6 +50,6 @@ import { ExtendedKillEvent, BombEvent } from "./Killfeed"
 				</div>
 			</div>
 		);
+	}
 
 }
-export default Kill;

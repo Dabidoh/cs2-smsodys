@@ -46,16 +46,6 @@
             }
         }
     }
-    .weapon.zeus {
-        height: 30px;
-        position: absolute;
-        &.left {
-            left: 170px;
-        }
-        &.right {
-            right: 170px;
-        }
-    }
     &.right {
         right: 10px;
         .player {
@@ -377,5 +367,60 @@
     }
     &.hide {
         opacity: 0;
+    }
+}
+
+/* --- STAGE MODE CSS --- */
+/* Only applies when the URL has ?view=stage_ct or ?view=stage_t */
+.stage-mode {
+    width: 100vw;
+    height: 100vh;
+    background-color: transparent; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Override the fixed positioning of the TeamBox */
+    .teambox {
+        position: relative; 
+        bottom: auto; 
+        left: auto; 
+        right: auto;
+        width: 90%; /* Take up most of the screen width */
+        transform: scale(1.5); /* Make everything 50% bigger */
+        
+        /* Force single column layout */
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        .player {
+            width: 100%; 
+            height: 100px; /* Taller player bars */
+            
+            /* HIDE MONEY & ASSISTS */
+            .money { display: none !important; }
+            .dead-stats .labels .stat-label:nth-child(2),
+            .dead-stats .values .stat-value:nth-child(2) {
+                display: none !important;
+            }
+
+            /* Adjust Layout for Stage */
+            .player_data {
+                width: 100%;
+                
+                .health {
+                    font-size: 32px;
+                    width: 70px;
+                }
+                .username {
+                    font-size: 28px;
+                }
+                svg.weapon {
+                    height: 50px; 
+                    max-height: 50px;
+                }
+            }
+        }
     }
 }

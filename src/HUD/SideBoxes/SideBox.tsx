@@ -1,32 +1,49 @@
-import { useState } from 'react';
+import React from 'react';
 import './sideboxes.scss'
-import { apiUrl } from './../../API';
-import { useConfig, useOnConfigChange } from '../../API/contexts/actions';
-import { hudIdentity } from '../../API/HUD';
+import {configs, hudIdentity} from './../../App';
+import { apiUrl } from '../../api/api';
 
-const Sidebox = ({side, hide} : { side: 'left' | 'right', hide: boolean}) => {
-    const [ image, setImage ] = useState<string | null>(null);
-    const data = useConfig('display_settings');
+export default class SideBox extends React.Component<{ side: 'left' | 'right', hide: boolean}, { title: string, subtitle: string, image?: string }> {
+	constructor(props: any) {
+		super(props);
+		this.state = {
+            title:'Title',
+            subtitle:'Content',
+		}
+	}
 
-    useOnConfigChange('display_settings', data => {
-        if(data && `${side}_image` in data){
-            const imageUrl = `${apiUrl}api/huds/${hudIdentity.name || 'dev'}/display_settings/${side}_image?isDev=${hudIdentity.isDev}&cache=${(new Date()).getTime()}`;
-            setImage(imageUrl);
-        }
-    }, []);
-
-    if(!data || !data[`${side}_title`]) return null;
-    return (
-        <div className={`sidebox ${side} ${hide ? 'hide':''}`}>
-            <div className="title_container">
-                <div className="title">{data[`${side}_title`]}</div>
-                <div className="subtitle">{data[`${side}_subtitle`]}</div>
+	componentDidMount() {
+        configs.onChange((data:any) => {
+            if(!data) return;
+            const display = data.display_settings;
+            if(!display) return;
+            if(`${this.props.side}_title` in display){
+                this.setState({title:display[`${this.props.side}_title`]})
+            }
+            if(`${this.props.side}_subtitle` in display){
+                this.setState({subtitle:display[`${this.props.side}_subtitle`]})
+            }
+            if(`${this.props.side}_image` in display){
+                const imageUrl = `${apiUrl}api/huds/${hudIdentity.name || 'dev'}/display_settings/${this.props.side}_image?isDev=${hudIdentity.isDev}&cache=${(new Date()).getTime()}`;
+                this.setState({image:imageUrl})
+            }
+        });
+	}
+	
+	render() {
+        const { image, title, subtitle} = this.state;
+        if(!title) return '';
+		return (
+			<div className={`sidebox ${this.props.side} ${this.props.hide ? 'hide':''}`}>
+                <div className="title_container">
+                    <div className="title">{title}</div>
+                    <div className="subtitle">{subtitle}</div>
+                </div>
+                <div className="image_container">
+                    {image ? <img src={image} id={`image_left`} alt={'Left'}/>:''}
+                </div>
             </div>
-            <div className="image_container">
-                {image ? <img src={image} id={`image_left`} alt={'Left'}/>:null}
-            </div>
-        </div>
-    );
+		);
+	}
+
 }
-
-export default Sidebox;

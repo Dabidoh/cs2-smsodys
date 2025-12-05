@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import PlayerCamera from "./Camera";
-import api from "../../API";
+import api from "../../api/api";
 import "./index.scss";
 
 

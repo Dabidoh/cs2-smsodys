@@ -1,6 +1,5 @@
 const config = {
-    playerSize: 70,
-    smokeSize: 50
+    playerSize: 60,
 }
 
 export default config;

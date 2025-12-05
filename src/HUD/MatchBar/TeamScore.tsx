@@ -1,40 +1,30 @@
-import * as I from "csgogsi";
+import React from "react";
+import * as I from "csgogsi-socket";
+import WinIndicator from "./WinIndicator";
 import { Timer } from "./MatchBar";
 import TeamLogo from './TeamLogo';
 import PlantDefuse from "../Timers/PlantDefuse"
-import { onGSI } from "../../API/contexts/actions";
-import WinAnnouncement from "./WinIndicator";
-import { useState } from "react";
 
 interface IProps {
+  team: I.Team;
   orientation: "left" | "right";
   timer: Timer | null;
-  team: I.Team;
+  showWin: boolean;
 }
 
-const TeamScore = ({orientation, timer, team }: IProps) => {
-    const [ show, setShow ] = useState(false);
-
-    onGSI("roundEnd", result => {
-      if(result.winner.orientation !== orientation) return;
-      setShow(true);
-
-      setTimeout(() => {
-        setShow(false);
-      }, 5000);
-    }, [orientation]);
-
+export default class TeamScore extends React.Component<IProps> {
+  render() {
+    const { orientation, timer, team, showWin } = this.props;
     return (
       <>
-        <div className={`team ${orientation} ${team.side || ''}`}>
-          <div className="team-name">{team?.name || null}</div>
+        <div className={`team ${orientation} ${team.side}`}>
+          <div className="team-name">{team.name}</div>
           <TeamLogo team={team} />
           <div className="round-thingy"><div className="inner"></div></div>
         </div>
         <PlantDefuse timer={timer} side={orientation} />
-        <WinAnnouncement team={team} show={show} />
+        <WinIndicator team={team} show={showWin}/>
       </>
     );
+  }
 }
-
-export default TeamScore;

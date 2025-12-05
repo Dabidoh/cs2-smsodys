@@ -1,17 +1,17 @@
-import { CSGO } from "csgogsi";
+import React from "react";
+import { PhaseRaw } from "csgogsi-socket";
 
 interface IProps {
-  phase: CSGO["phase_countdowns"] | null;
+    phase: PhaseRaw | null
 }
 
-const Pause = ({ phase }: IProps) => {
-  return (
-    <div
-      id={`pause`}
-      className={phase && phase.phase === "paused" ? "show" : ""}
-    >
-      PAUSE
-    </div>
-  );
-};
-export default Pause;
+export default class Pause extends React.Component<IProps> {
+    render() {
+        const { phase } = this.props;
+        return (
+            <div id={`pause`} className={phase && phase.phase === "paused" ? 'show' : ''}>
+                PAUSE
+            </div>
+        );
+    }
+}

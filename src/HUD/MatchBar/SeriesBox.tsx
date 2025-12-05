@@ -1,12 +1,16 @@
-import * as I from "csgogsi";
-import { Match } from "../../API/types";
+import React from "react";
+import * as I from "csgogsi-socket";
+import { Match } from "../../api/interfaces";
 
 interface Props {
   map: I.Map;
+  phase: I.PhaseRaw;
   match: Match | null;
 }
 
-const SeriesBox = ({ map, match }: Props) => {
+export default class SeriesBox extends React.Component<Props> {
+  render() {
+    const { match, map } = this.props;
     const amountOfMaps = (match && Math.floor(Number(match.matchType.substr(-1)) / 2) + 1) || 0;
     const bo = (match && Number(match.matchType.substr(-1))) || 0;
     const left = map.team_ct.orientation === "left" ? map.team_ct : map.team_t;
@@ -36,6 +40,5 @@ const SeriesBox = ({ map, match }: Props) => {
         </div>
       </div>
     );
+  }
 }
-
-export default SeriesBox;
